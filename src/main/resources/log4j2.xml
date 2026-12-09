@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- в консоль потрапляють тільки WARN і ERROR -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="[%level] %logger{1} - %msg%n"/>
+        </Console>
+        <!-- у файл потрапляє все від DEBUG і вище -->
+        <File name="File" fileName="logs/app.log" append="true">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} [%-5level] %logger{1} - %msg%n%throwable" charset="UTF-8"/>
+        </File>
+    </Appenders>
+    <Loggers>
+        <!-- рівень логера DEBUG: повідомлення TRACE не дійдуть ні в консоль, ні у файл -->
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
